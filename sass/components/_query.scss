@@ -1,0 +1,129 @@
+@use '../abstracts/mixins' as *;
+
+.wp-block-query {
+    .wp-block-post {
+        a {
+            text-decoration: none;
+            overflow: hidden;
+            
+            img.wp-post-image {    
+                transition: transform 1s ease-in-out;
+
+                &:hover {
+                    transform: scale(1.2);
+                }
+            }
+        }
+
+        .card-blog {
+            position: relative;
+
+            .taxonomy-category.wp-block-post-terms {
+                position: absolute;
+                top: 1rem;
+                left: 1rem;
+                padding: .25rem 0.5rem;
+                border-radius: var(--wp--preset--border-radius--rounded);
+                z-index: 1;
+                background-color: var(--wp--preset--color--primary);
+
+                
+            }
+        }
+
+        .wp-block-post-excerpt__more-text {
+            display: flex;
+            margin-top: var(--wp--preset--spacing--20);
+            
+        }
+    }
+}
+
+
+.wp-block-categories-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    
+    li.cat-item {
+        a {
+            text-decoration: none;
+            background-color: inherit;
+            border-radius: var(--wp--preset--border-radius--rounded);
+            color: var(--wp--preset--color--neutral-white);
+            padding: calc(0.5rem + 0px) 2rem;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            height: 2.5rem;
+
+            &:hover {
+                background-color: var(--wp--preset--color--primary);
+                color: var(--wp--preset--color--neutral-white);
+            }
+        }
+    }
+}
+
+
+.is-style-is-related-posts .taxonomy-category.has-heading-4-font-size > .wp-block-post-terms__term {
+    color: initial;
+    text-decoration: none;
+}
+
+.is-style-title-arrow {
+    margin-left: 1rem;
+    position: relative;
+
+    .wp-block-post-title {
+
+        a {
+            display: block;
+            transition: all 0.2s ease-in-out;
+            padding: 1rem 3.5rem 1rem 1rem;
+
+            &:after {
+                content: '';
+                transition: transform 0.2s ease-in-out;
+                display: block;
+                width: 2rem;
+                height: 2rem;
+                background-color: var(--wp--preset--color--primary);
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%) rotate(-45deg);
+                mask-image: url('./assets/icons-collection/arrow-right.svg');
+                mask-size: contain;
+                mask-repeat: no-repeat;
+                mask-position: center;
+            }
+
+            &:hover {
+                background-color: var(--wp--preset--color--primary-100);
+                color: var(--wp--preset--color--neutral-white);
+            }
+
+            &:hover:after {
+                transform: translateY(-50%);
+                background-color: var(--wp--preset--color--secondary);
+            }
+
+        }
+
+    }
+
+    &:before {
+        content: '';
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        background-color: var(--wp--preset--color--secondary);
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+    }
+
+}

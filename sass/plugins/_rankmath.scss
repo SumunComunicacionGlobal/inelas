@@ -1,0 +1,71 @@
+:root {
+    --inbrmfa-border-color: var(--wp--preset--color--neutral-20);
+    --inbrmfa-border-width: 1px;
+    --inbrmfa-border-style: solid;
+    --inbrmfa-border-radius: 0;
+    --inbrmfa-question-font-size: var(--wp--custom--font-size--body);
+    --inbrmfa-question-color: var(--wp--preset--color--foreground);
+    --inbrmfa-question-bg-color: transparent;
+    --inbrmfa-question-text-align: left;
+    --inbrmfa-answer-font-size: var(--wp--custom--font-size--body);
+    --inbrmfa-answer-color: var(--wp--preset--color--foreground);
+    --inbrmfa-answer-bg-color: transparent;
+    --inbrmfa-answer-text-align: left;
+}
+
+#rank-math-faq {
+    
+    .rank-math-list-item {
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        margin-bottom: var(--wp--preset--spacing--30);
+    }
+
+    .rm-faq-question-btn {
+        font-weight: 700;
+    }
+
+    .rank-math-question,
+    .rank-math-answer {
+        color: inherit;
+    }
+
+    .rank-math-question {
+        position: relative;
+        padding-left: calc(1rem + var(--wp--preset--spacing--10));
+        padding-right: 0;
+        
+        &:before {
+            content: '';
+            display: block;
+            width: 1rem;
+            height: 1rem;
+            background-color: var(--wp--preset--color--secondary);
+            position: absolute;
+            top: 1rem;
+            left: 0;
+        }
+
+        &:after {
+            content: '';
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--wp--preset--color--primary);
+            mask: url(./assets/icons-collection/plus.svg) center / contain no-repeat;
+            -webkit-mask: url(./assets/icons-collection/plus.svg) center / contain no-repeat;
+            position: absolute;
+        }
+
+        &.rm-faq-question-active {
+            border-bottom: 0;
+
+            &:after {
+                mask-image: url(./assets/icons-collection/minus.svg);
+                -webkit-mask-image: url(./assets/icons-collection/minus.svg);
+            }
+        }
+
+    }
+
+}

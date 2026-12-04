@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "smn/product-image-gallery",
+  "version": "1.0.3",
+  "title": "Product image gallery",
+  "category": "theme",
+  "icon": "format-gallery",
+  "description": "Galeria de imagenes del producto con miniaturas horizontales.",
+  "usesContext": ["postId", "postType"],
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "textdomain": "inelas",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": ["slick-css", "file:./style.css"]
+}

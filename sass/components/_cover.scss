@@ -1,0 +1,43 @@
+.wp-block-cover .has-background-dim:not([class*=-background-color]), 
+.wp-block-cover-image .has-background-dim:not([class*=-background-color]), 
+.wp-block-cover-image.has-background-dim:not([class*=-background-color]), 
+.wp-block-cover.has-background-dim:not([class*=-background-color]) {
+    background-color: var(--wp--preset--color--neutral-100);
+}
+
+.entry-content {
+
+    .wp-block-cover,
+    .wp-block-group {
+
+        &.alignfull {
+            padding-top: var(--wp--preset--spacing--70);
+            padding-bottom: var(--wp--preset--spacing--70);
+        }
+
+    }
+
+}
+
+.wp-block-cover {
+
+    &.is-style-cover-contain-background { 
+        .wp-block-cover__image-background {
+            object-fit: contain;
+        }
+    }
+
+    &.is-style-textured {
+        background: var(--wp--preset--color--neutral-100) url('./assets/img/bg-pattern-dots.svg');
+        background-repeat: repeat;
+        background-position: top right;
+        
+        .wp-block-cover__background {
+            -webkit-mask-image: linear-gradient(65deg, #000 51.02%, transparent 72.41%);
+            mask-image: linear-gradient(65deg, #000 51.02%, transparent 72.41%);
+        }
+    }
+
+}
+
+

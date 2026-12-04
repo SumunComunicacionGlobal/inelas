@@ -1,0 +1,38 @@
+hr {
+    color: var(--wp--preset--color--primary);
+
+    .hero & {
+        background-color: var(--wp--preset--color--primary);
+    }
+}
+
+.wp-block-separator {
+    border-bottom-width: 1px;
+
+    &.is-style-wide {
+        position: relative;
+        overflow: visible;
+
+        &:before {
+            content: '';
+            display: block;
+            height: 3px;
+            width: 200px;
+            background-color: var(--wp--preset--color--secondary);
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+
+            .hero & {
+                background-color: var(--wp--preset--color--primary-30);
+            }
+
+            footer & {
+                right: unset;
+                left: 0;
+            }
+        }
+    
+    }
+}

@@ -1,0 +1,130 @@
+ol.has-background, ul.has-background {
+    padding: 0;
+}
+
+ul.is-style-separator-list,
+ul.is-style-arrow-separator-list,
+ul.is-style-arrow-mini-separator-list,
+ul.is-style-check-separator-list {
+	
+    padding: 0;
+    list-style: none;
+
+    li {
+        border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+		padding: var(--wp--preset--spacing--10) 0;
+
+        a {
+            text-decoration: none;
+            width: 100%;
+            transition: padding-left .2s ease-in;
+
+            &:hover {
+                cursor: pointer;
+                padding-left: var(--wp--preset--spacing--10);
+            }
+        }
+    }
+}
+
+
+ul.is-style-arrow-list,
+ul.is-style-check-list,
+ul.is-style-arrow-separator-list,
+ul.is-style-arrow-mini-separator-list,
+ul.is-style-check-separator-list {
+	list-style: none;
+	position: relative;
+	padding: 0;
+
+	li {
+		position: relative; 
+		padding: 0 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+
+		img {
+			margin: 0 var(--wp--preset--spacing--10);
+		}
+	}
+
+	li:before{
+		content: url("assets/icons-collection/arrow-list.svg");
+		position: absolute;
+		top: 6px;
+		left: 0;
+	}
+
+	a {
+		transition: padding-left 0.3s ease;
+        text-decoration: none;
+		&:hover {
+			padding-left: var(--wp--preset--spacing--10);
+			transition: padding-left 0.3s ease;
+		}
+	}
+}
+
+ul.is-style-arrow-separator-list {
+    li {
+        padding: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+        &::before {
+            top: calc(var(--wp--preset--spacing--10) + 6px);
+        }
+    }
+}
+
+ul.is-style-arrow-mini-separator-list {
+
+	li:not(:first-child) {
+		padding: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+	}
+
+	li:before{
+		content: url("assets/icons-collection/arrow-right-mini.svg");
+		top: auto;
+		left: 0;
+	}
+}
+
+ul.is-style-check-separator-list,
+ul.is-style-check-list {
+
+	li:before{
+		content: url("assets/icons-collection/check.svg");
+		top: auto;
+		left: 0;
+	}
+}
+
+.wp-block-term-template {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--custom--layout--gap);
+
+	.wp-block-term {
+		margin-top: 0;
+
+		> div {
+			gap: var(--wp--preset--spacing--10);
+		}
+	}
+}
+
+ul.is-style-card-list {
+	list-style: none;
+	position: relative;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+	gap: var(--wp--preset--spacing--10);
+
+	li {
+		position: relative; 
+		padding: var(--wp--preset--spacing--10);
+		border: 1px solid var(--wp--preset--color--neutral-30);
+		border-radius: var(--wp--preset--border-radius--1);
+		margin-bottom: var(--wp--preset--spacing--10);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+}

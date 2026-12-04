@@ -1,0 +1,193 @@
+.product-image-gallery {
+    width: 100%;
+    max-width: 652px;
+    min-width: 0;
+}
+
+.product-image-gallery--carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+.product-image-gallery__main {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--wp--custom--border-radius--05, 8px);
+    background-color: var(--wp--preset--color--background);
+}
+
+.product-image-gallery__slides,
+.product-image-gallery__slides .slick-list,
+.product-image-gallery__slides .slick-track {
+    height: 100%;
+}
+
+.product-image-gallery .product-image-gallery__slides .slick-list,
+.product-image-gallery .product-image-gallery__slide.slick-slide {
+    margin: 0;
+}
+
+.product-image-gallery__slide {
+    height: 100%;
+    margin: 0;
+}
+
+.product-image-gallery__slides:not(.slick-initialized) > .product-image-gallery__slide:not(:first-child) {
+    display: none;
+}
+
+.product-image-gallery__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image-gallery__arrow {
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--wp--preset--color--neutral-30);
+    border-radius: 50%;
+    background-color: var(--wp--preset--color--background);
+    color: var(--wp--preset--color--foreground);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.product-image-gallery__arrow--prev {
+    left: 16px;
+}
+
+.product-image-gallery__arrow--next {
+    right: 16px;
+}
+
+.product-image-gallery__arrow:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.product-image-gallery__arrow:focus-visible {
+    outline: 2px solid var(--wp--preset--color--foreground);
+    outline-offset: 2px;
+}
+
+.product-image-gallery__arrow-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+}
+
+.product-image-gallery__arrow--prev .product-image-gallery__arrow-icon {
+    mask: url('../../assets/icons-collection/arrow-left.svg') center / contain no-repeat;
+}
+
+.product-image-gallery__arrow--next .product-image-gallery__arrow-icon {
+    mask: url('../../assets/icons-collection/arrow-right.svg') center / contain no-repeat;
+}
+
+.product-image-gallery__thumbnails {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+.product-image-gallery__thumbnail {
+    appearance: none;
+    display: block;
+    flex: 0 0 max(56px, (100% - 24px) / 4);
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--wp--custom--border-radius--05, 8px);
+    background-color: var(--wp--preset--color--background);
+    cursor: pointer;
+}
+
+.product-image-gallery__thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.product-image-gallery__thumbnail[aria-current="true"] {
+    outline: 2px solid var(--wp--preset--color--primary);
+    outline-offset: -2px;
+}
+
+.product-image-gallery__thumbnail:focus-visible,
+.product-image-gallery__main:focus-visible {
+    outline: 2px solid var(--wp--preset--color--foreground);
+    outline-offset: -2px;
+}
+
+.product-image-gallery__badges {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.product-image-gallery__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 4px 8px;
+    border-radius: var(--wp--custom--border-radius--rounded, 999px);
+    background-color: var(--wp--preset--color--primary);
+    color: var(--wp--preset--color--primary-10, #fff);
+    font-family: var(--wp--preset--font-family--font-main);
+    font-size: var(--wp--preset--font-size--caption, 12px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.product-image-gallery__badge::before {
+    content: "";
+    flex: 0 0 4px;
+    width: 4px;
+    height: 4px;
+    background-color: var(--wp--preset--color--secondary);
+}
+
+@media (max-width: 480px) {
+    .product-image-gallery__badges {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+    }
+
+    .product-image-gallery__arrow--prev {
+        left: 8px;
+    }
+
+    .product-image-gallery__arrow--next {
+        right: 8px;
+    }
+}

@@ -1,0 +1,211 @@
+@use '../abstracts/mixins' as *;
+
+// Change default menu breakpoint to 1080px
+/*
+Source - https://stackoverflow.com/a/74963424
+Posted by Piiit
+Retrieved 2026-02-20, License - CC BY-SA 4.0
+*/
+
+/* copy of wp default css to a 1000px media query */
+@media (min-width: 1080px) {
+    .wp-block-navigation__responsive-container-open:not(.always-shown) {
+        display: none !important;
+    }
+
+    .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+        display: block !important;
+        width: 100%;
+        position: relative;
+        z-index: auto;
+        background-color: inherit;
+    }
+}
+
+/* neutralize the wp default for 600px */
+@media (min-width: 600px) {
+    .wp-block-navigation__responsive-container-open:not(.always-shown) {
+        display: flex;
+    }
+    .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+        display: none;
+    }
+}
+
+main,
+footer.site-footer {
+    margin-block-start: 0;
+}
+
+body .is-layout-flow {
+
+    & > .wp-block-image.alignright {
+        margin-inline-start: 0;
+    }
+
+    & > .wp-block-image.alignleft {
+        margin-inline-end: 0;
+    }
+} 
+
+:where(.wp-block-group.has-background) {
+    padding: var(--wp--custom--layout--gap);
+}
+
+:root :where(.wp-block-cover) {
+    padding-left: var(--wp--style--root--padding-left);
+    padding-right: var(--wp--style--root--padding-right);
+}
+
+// Plantilla "producto": invierte foreground/background (el pie se mantiene).
+// La clase la añade assets/js/editor.js al lienzo del editor.
+// body.page-template-producto .wp-site-blocks > header,
+// body.page-template-producto .wp-site-blocks > main,
+// .editor-styles-wrapper.page-template-producto {
+//     --wp--preset--color--foreground: var(--wp--preset--color--neutral-100);
+//     --wp--preset--color--background: var(--wp--preset--color--neutral-white);
+
+//     color: var(--wp--preset--color--foreground);
+//     background-color: var(--wp--preset--color--background);
+// }
+
+// .editor-styles-wrapper.page-template-producto footer.wp-block-template-part {
+//     --wp--preset--color--foreground: var(--wp--preset--color--neutral-white);
+//     --wp--preset--color--background: var(--wp--preset--color--neutral-100);
+
+//     color: var(--wp--preset--color--foreground);
+//     background-color: var(--wp--preset--color--background);
+// }
+
+body {
+    --wp--style--root--padding-right: 1rem;
+    --wp--style--root--padding-left: 1rem;
+
+
+    #masthead {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        background: linear-gradient(180deg, var(--wp--preset--color--neutral-100) 0, transparent 136px, transparent 272px);
+        background-size: 1px 272px;
+        background-position: 0 -120px;
+
+        .wp-block-navigation__responsive-container {
+            
+            &:not(.is-menu-open.is-menu-open) {
+                background-color: transparent !important;
+            }
+
+            &.is-menu-open {
+                background-color: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(10px);
+                padding: 0 var(--wp--custom--layout--gap) var(--wp--preset--spacing--10) !important;
+
+                top: calc( var(--wp--preset--spacing--30) + 56px + var(--wp--preset--spacing--20));
+                left: var(--wp--custom--layout--gap);
+                right: var(--wp--custom--layout--gap);
+                bottom: var(--wp--custom--layout--gap);
+                border-radius: var(--wp--preset--border-radius--1);
+
+                .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
+                    align-items: center;
+                }
+            }
+        }
+        
+        @media ($below-tablet) {
+            .wp-block-button__link {
+                text-indent: -9999px;
+                gap: 0;
+            }
+
+            .wp-block-group > .wp-block-group > .wp-block-group {
+                padding-left: 1rem;
+                padding-right: 1rem;
+
+                &:first-child {
+                    padding-left: .5rem;
+                    padding-right: .5rem;
+                }
+            }
+        }
+
+    }
+
+    &.scrolled #masthead {
+        background-position: 0px 0px;
+        
+        > .wp-block-group > .wp-block-group > .wp-block-group {
+            // background-color: rgba(0,0,0,.5);
+        }
+
+    }
+
+}
+
+.entry-header {
+    background-color: var(--wp--preset--color--neutral-90);
+    padding: var(--wp--preset--spacing--80) var(--wp--custom--layout--gap) var(--wp--preset--spacing--20);
+    border-radius: var(--wp--preset--border-radius--1);
+    margin-bottom: var(--wp--custom--layout--gap);
+
+    .entry-title {
+        margin: var(--wp--preset--spacing--10) 0;
+    }
+}
+
+.is-layout-constrained .wp-block-video {
+    position: relative;
+    border-radius: var(--wp--preset--border-radius--1);
+    overflow: hidden;
+}
+
+@media ($above-tablet) {
+    body {
+        --wp--style--root--padding-right: 4rem;
+        --wp--style--root--padding-left: 4rem;
+    
+        #masthead {
+            // top: 1rem;
+            // left: 1rem;
+            // right: 1rem;
+            padding: 1rem;
+        }
+
+        &.scrolled #masthead {
+            padding-top: 0;
+        }
+    }  
+
+    // .wp-block-columns {
+    //     gap: var(--wp--custom--layout--gap-x-large);
+    // }
+}
+
+#colophon {
+
+    @media ($below-tablet) {
+        text-align: center;
+
+        .is-content-justification-space-between,
+        .is-layout-flex {
+            justify-content: center;
+        }
+        .has-text-align-right {
+            text-align: center;
+        }
+        .wp-block-navigation {
+            align-items: center;
+            justify-content: center;
+        }
+        
+    }
+
+}
+
+.hero-producto + .entry-content > .wp-block-group.alignfull:first-child {
+    padding-top: var(--wp--preset--spacing--10);
+}

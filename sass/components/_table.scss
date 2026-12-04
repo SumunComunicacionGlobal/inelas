@@ -1,0 +1,54 @@
+.wp-block-table {
+
+    &:not(.has-background-color) {
+
+        table {
+            background-color: var(--wp--preset--color--primary-80);
+            color: var(--wp--preset--color--neutral-white);
+        }
+
+        thead {
+            background-color: var(--wp--preset--color--primary);
+            color: var(--wp--preset--color--neutral-white);
+        }
+    }
+    table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: var(--wp--preset--border-radius--1);
+
+        > :first-child > tr:first-child > :first-child {
+            border-top-left-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :first-child > tr:first-child > :last-child {
+            border-top-right-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :last-child > tr:last-child > :first-child {
+            border-bottom-left-radius: var(--wp--preset--border-radius--1);
+        }
+
+        > :last-child > tr:last-child > :last-child {
+            border-bottom-right-radius: var(--wp--preset--border-radius--1);
+        }
+    }
+
+    th,
+    td {
+        padding: var(--wp--preset--spacing--20);
+        border-color: var(--wp--preset--color--primary);
+    }
+
+    th {
+        text-align: left;
+        border-color: var(--wp--preset--color--primary-80);
+        font-weight: 400;
+
+        &.has-inaprene-highlight {
+            background-color: var(--wp--preset--color--secondary);
+            color: var(--wp--preset--color--foreground);
+            font-weight: 700;
+        }
+    }
+}

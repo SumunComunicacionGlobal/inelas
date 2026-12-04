@@ -1,0 +1,98 @@
+.wp-block-accordion {
+    margin-top: var(--wp--preset--spacing--60);
+    margin-bottom: var(--wp--preset--spacing--60);
+    
+    > .wp-block-accordion-item + .wp-block-accordion-item {
+        margin-block-start: var(--wp--preset--spacing--60);
+    }
+
+    .wp-block-accordion-heading {
+        margin: 0;
+        border-bottom: 1px solid var(--wp--preset--color--neutral-30);
+        color: var(--wp--preset--color--primary-100);
+        font-family: var(--wp--preset--font-family--font-main);
+        font-size: var(--wp--preset--font-size--heading-5);
+        font-weight: 600;
+        line-height: var(--wp--custom--line-height--headings);
+    }
+
+    .wp-block-accordion-heading__toggle {
+        position: relative;
+        min-height: 48px;
+        gap: 16px;
+        padding: 0 0 8px 16px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            width: 8px;
+            height: 8px;
+            background-color: var(--wp--preset--color--secondary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--wp--preset--color--primary);
+            outline-offset: 2px;
+        }
+    }
+
+    .wp-block-accordion-heading__toggle-icon {
+        position: relative;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--wp--preset--color--secondary);
+        color: var(--wp--preset--color--primary);
+        font-size: 0;
+        transform: none;
+
+        &::before {
+            content: "";
+            width: 24px;
+            height: 24px;
+            background-color: currentColor;
+            mask: url("./assets/icons-collection/plus.svg") center / contain no-repeat;
+        }
+
+        svg {
+            display: none;
+        }
+    }
+
+    .wp-block-accordion-heading__toggle[aria-expanded="true"] .wp-block-accordion-heading__toggle-icon::before {
+        mask-image: url("./assets/icons-collection/minus.svg");
+    }
+
+    .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+        transform: none;
+    }
+
+    .wp-block-accordion-panel {
+        margin-block-start: 0;
+        padding-block-start: 32px;
+    }
+}
+
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        .wp-block-accordion .wp-block-accordion-panel {
+            interpolate-size: allow-keywords;
+            height: auto;
+            overflow: clip;
+            opacity: 1;
+            content-visibility: visible;
+            transition: height 300ms ease, padding 300ms ease, opacity 300ms ease,
+                content-visibility 300ms allow-discrete;
+        }
+
+        .wp-block-accordion .wp-block-accordion-panel[hidden="until-found"] {
+            display: block;
+            height: 0;
+            opacity: 0;
+            content-visibility: hidden;
+        }
+    }
+}

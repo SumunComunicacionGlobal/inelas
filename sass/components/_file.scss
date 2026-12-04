@@ -1,0 +1,20 @@
+.wp-block-file {
+    display: flex;
+    align-items: center;
+
+    &.is-style-card {
+
+        padding: var(--wp--preset--spacing--20);
+        border-radius: var(--wp--custom--border-radius--05, 8px);
+        background-color: var(--wp--preset--color--primary-10);
+
+        &:not(.wp-element-button) {
+            font-size: var(--wp--preset--font-size--body);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+    }
+}

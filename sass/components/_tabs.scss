@@ -1,0 +1,37 @@
+@use '../abstracts/mixins' as *;
+
+.wp-block-tab-list {
+    gap: 0;
+    border-bottom: 1px solid var(--wp--preset--color--primary);
+
+    button {
+        min-width: 200px;
+
+        &[aria-selected=true]:before {
+            border-color: var(--wp--preset--color--secondary);
+        }
+    }
+}
+
+@media ($above-laptop) {
+
+    .wp-block-tabs {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: var(--wp--custom--layout--gap-large);
+    }
+
+    .wp-block-tab-list {
+        border-bottom: 0;
+        border-top: 1px solid var(--wp--preset--color--primary);
+
+        button {
+
+            &[aria-selected=true]:before {
+                top: 0;
+                bottom: unset;
+            }
+
+        }
+    }
+}

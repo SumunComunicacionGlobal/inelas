@@ -1,0 +1,85 @@
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="range"],
+input[type="date"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="color"],
+textarea {
+	border-radius: var(--wp--preset--border-radius--05);
+	border: 1px solid var(--wp--preset--color--neutral-30);
+	background-color: var(--wp--preset--color--neutral-white);
+	line-height: var(--wp--preset--line-height--headings);
+	padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10);
+	width: 100%;
+
+	&:focus {
+		outline-color: var(--wp--preset--color--primary-30);
+	}
+
+	&::placeholder {
+		color: var(--wp--preset--color--text-medium);
+		opacity: 1; /* Firefox */
+	}
+	  
+	&::-ms-input-placeholder { /* Edge 12 -18 */
+		color: inherit;
+	}
+
+}
+
+select {
+	border-radius: var(--wp--preset--border-radius--05);
+	border: 1px solid var(--wp--preset--color--neutral-30);
+	padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10);
+	background-color: var(--wp--preset--color--neutral-white);
+}
+
+textarea {
+	width: 100%;
+}
+
+button[type="submit"], input[type="submit"] {
+	background-color: var(--wp--preset--color--secondary);
+	border: 1px solid var(--wp--preset--color--secondary);
+	border-radius: var(--wp--preset--border-radius--rounded);
+	padding: calc(0.667em + 2px) calc(1.333em + 2px);
+	color: var(--wp--preset--color--black);
+	display: block;
+	width: 100%;
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	&:after {
+		content: '';
+		display: inline-block;
+		width: 24px;
+		height: 24px;
+		margin-left: .5rem;
+		background-color: currentColor; /* Esto asegura que el color del SVG coincida con el color del texto */
+		mask-image: url(./assets/icons-collection/arrow-right.svg);
+		mask-size: cover;
+		mask-repeat: no-repeat;
+		transition: padding-left 0.3s ease;
+	}
+}
+
+.is-light {
+
+	button[type="submit"], input[type="submit"] {
+		background-color: var(--wp--preset--color--primary);
+		border-color: var(--wp--preset--color--primary);
+		color: var(--wp--preset--color--neutral-white);
+	}
+}

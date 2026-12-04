@@ -1,0 +1,85 @@
+/*!
+Theme Name: Inelas
+Theme URI: https://sumun.net
+Author: Sumun.net
+Author URI: https://sumun.net
+Description: Inelas FSE Theme
+Version: 0.0.0
+Tested up to: 8.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: smn
+Tags: hybrid, sass, 
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned.
+
+*/
+
+/*--------------------------------------------------------------
+# Normalize
+--------------------------------------------------------------*/
+@use "vendor/normalize";
+
+
+/*--------------------------------------------------------------
+# Abstracts
+--------------------------------------------------------------*/
+@use "abstracts/mixins";
+
+
+/*--------------------------------------------------------------
+# Base
+--------------------------------------------------------------*/
+@use "base/typography";
+@use "base/spacer";
+@use "base/layout";
+@use "base/fields";
+@use "base/forms";
+@use "base/utilities";
+
+/*--------------------------------------------------------------
+# Components
+--------------------------------------------------------------*/
+@use "components/accordion";
+@use "components/buttons";
+@use "components/images";
+@use "components/breadcrumbs";
+@use "components/cards";
+@use "components/carousel";
+@use "components/cover";
+@use "components/details";
+@use "components/embed";
+@use "components/faqs";
+@use "components/file";
+@use "components/group";
+@use "components/lists";
+@use "components/marquee";
+@use "components/media-text";
+@use "components/nav";
+@use "components/pagination";
+@use "components/query";
+@use "components/quote";
+@use "components/search";
+@use "components/table";
+@use "components/timeline";
+@use "components/mockup-web";
+@use "components/testimonios";
+@use "components/separator";
+@use "components/tabs";
+
+
+/*--------------------------------------------------------------
+# Patterns & Pages
+--------------------------------------------------------------*/
+@use "patterns/hero";
+@use "patterns/homepage";
+@use "patterns/blog";
+@use "patterns/footer";
+
+/*--------------------------------------------------------------
+# Plugins
+--------------------------------------------------------------*/
+@use "plugins/_complianz";
+@use "plugins/_rankmath";
