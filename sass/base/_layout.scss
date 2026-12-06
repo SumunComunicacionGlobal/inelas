@@ -90,6 +90,10 @@ body {
         z-index: 1000;
         transition: all 0.3s ease;
 
+        > .wp-block-group {
+            transition: all 0.3s ease;
+        }
+
         @media ($below-laptop) {
             > .wp-block-group > .wp-block-group > .wp-block-navigation {
                 order: 1;
