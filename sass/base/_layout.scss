@@ -104,6 +104,12 @@ body {
             }
         }
 
+        @media ($above-mobile-xs) {
+            .wp-block-site-logo {
+                max-width: 110px;
+            }
+        }
+
     }
 
     .site-header + main > .entry-content > *:first-child {
@@ -121,7 +127,14 @@ body {
         
     }
 
-
+    &.home,
+    &.page-template-producto {
+        
+        #masthead {
+            color: var(--wp--preset--color--foreground);
+        }
+        
+    }
 }
 
 .entry-header {
