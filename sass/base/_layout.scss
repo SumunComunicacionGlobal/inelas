@@ -210,13 +210,13 @@ body {
     padding-top: var(--wp--preset--spacing--10);
 }
 
-.wp-block-columns.reverse-desktop {
+.wp-block-columns.is-style-reverse-desktop {
     @media ($above-tablet) {
         flex-direction: row-reverse;
     }
 }
 
-.wp-block-columns.reverse-mobile {
+.wp-block-columns.is-style-reverse-mobile {
     @media ($below-tablet) {
         flex-direction: row-reverse;
     }
