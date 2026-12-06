@@ -103,6 +103,10 @@ wp.domReady( () => {
 		{
 			name: 'textured',
 			label: 'Textured',
+		},
+		{
+			name: 'pipe-shaped',
+			label: 'Pipe shaped',
 		}
 	] );
 

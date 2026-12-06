@@ -1,0 +1,10 @@
+@use '../abstracts/mixins' as *;
+
+footer.site-footer {
+
+    > .wp-block-group {
+        @media ($below-tablet) {
+            background-image: none !important;
+        }
+    }
+}
