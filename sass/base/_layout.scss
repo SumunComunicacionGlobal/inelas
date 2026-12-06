@@ -89,60 +89,34 @@ body {
         right: 0;
         z-index: 1000;
         transition: all 0.3s ease;
-        background: linear-gradient(180deg, var(--wp--preset--color--neutral-100) 0, transparent 136px, transparent 272px);
-        background-size: 1px 272px;
-        background-position: 0 -120px;
 
-        .wp-block-navigation__responsive-container {
-            
-            &:not(.is-menu-open.is-menu-open) {
-                background-color: transparent !important;
-            }
+        @media ($below-laptop) {
+            > .wp-block-group > .wp-block-group > .wp-block-navigation {
+                order: 1;
 
-            &.is-menu-open {
-                background-color: rgba(255, 255, 255, 0.8);
-                backdrop-filter: blur(10px);
-                padding: 0 var(--wp--custom--layout--gap) var(--wp--preset--spacing--10) !important;
-
-                top: calc( var(--wp--preset--spacing--30) + 56px + var(--wp--preset--spacing--20));
-                left: var(--wp--custom--layout--gap);
-                right: var(--wp--custom--layout--gap);
-                bottom: var(--wp--custom--layout--gap);
-                border-radius: var(--wp--preset--border-radius--1);
-
-                .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
-                    align-items: center;
+                + .wp-block-group {
+                    flex-grow: 1;
                 }
             }
         }
+
+    }
+
+    .site-header + main > .entry-content > *:first-child {
+        padding-top: 200px;
+    }
+
+    &:not(.scrolled) #masthead {
         
-        @media ($below-tablet) {
-            .wp-block-button__link {
-                text-indent: -9999px;
-                gap: 0;
-            }
-
-            .wp-block-group > .wp-block-group > .wp-block-group {
-                padding-left: 1rem;
-                padding-right: 1rem;
-
-                &:first-child {
-                    padding-left: .5rem;
-                    padding-right: .5rem;
-                }
-            }
+        > .wp-block-group.has-background {
+            background-color: transparent !important;
         }
-
     }
 
     &.scrolled #masthead {
-        background-position: 0px 0px;
         
-        > .wp-block-group > .wp-block-group > .wp-block-group {
-            // background-color: rgba(0,0,0,.5);
-        }
-
     }
+
 
 }
 
@@ -167,17 +141,6 @@ body {
     body {
         --wp--style--root--padding-right: 4rem;
         --wp--style--root--padding-left: 4rem;
-    
-        #masthead {
-            // top: 1rem;
-            // left: 1rem;
-            // right: 1rem;
-            padding: 1rem;
-        }
-
-        &.scrolled #masthead {
-            padding-top: 0;
-        }
     }  
 
     // .wp-block-columns {
