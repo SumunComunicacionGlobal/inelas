@@ -19,7 +19,10 @@ add_action( 'init', 'smn_register_slick_assets', 5 );
 function smn_enqueue_block_carousel_assets( $block_content, $block ) {
 	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ) );
 
-	if ( ! is_admin() && in_array( 'is-style-carousel', $classes, true ) ) {
+	$is_carousel        = in_array( 'is-style-carousel', $classes, true );
+	$is_mobile_carousel = 'core/group' === $block['blockName'] && in_array( 'is-style-carousel-mobile', $classes, true );
+
+	if ( ! is_admin() && ( $is_carousel || $is_mobile_carousel ) ) {
 		wp_enqueue_style( 'slick-css' );
 		wp_enqueue_script( 'slick-js' );
 	}

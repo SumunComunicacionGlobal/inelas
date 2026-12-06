@@ -119,10 +119,6 @@ wp.domReady( () => {
 
 	wp.blocks.registerBlockStyle( 'core/query', [
 		{
-			name: 'carousel',
-			label: 'Carrusel',
-		},
-		{
 			name: 'is-related-posts',
 			label: 'Related by category',
 		},
@@ -159,6 +155,10 @@ wp.domReady( () => {
 		{
 			name: 'carousel',
 			label: 'Carrusel',
+		},
+		{
+			name: 'carousel-mobile',
+			label: 'Carrusel móvil',
 		},
 		{
 			name: 'card',
