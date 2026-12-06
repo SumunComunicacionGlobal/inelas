@@ -1,5 +1,17 @@
 
 wp.domReady( () => {
+	wp.blocks.registerBlockStyle( 'core/columns', [
+		{
+			name: 'reverse-desktop',
+			label: 'Reverse desktop',
+		},
+	] );
+	wp.blocks.registerBlockStyle( 'core/columns', [
+		{
+			name: 'reverse-mobile',
+			label: 'Reverse mobile',
+		},
+	] );
 	wp.blocks.registerBlockStyle( 'core/list', [
 		{
 			name: 'default',
