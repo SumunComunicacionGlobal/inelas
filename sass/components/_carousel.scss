@@ -177,6 +177,19 @@
     }
 }
 
+@media ($below-tablet) {
+    .is-style-carousel-mobile {
+
+        .slick-slide {
+            border: 1px solid var(--wp--preset--color--primary-80);
+            padding: var(--wp--preset--spacing--1);
+            border-radius: var(--wp--preset--border-radius--05);
+            background-color: var(--wp--preset--color--primary);
+            color: var(--wp--preset--color--neutral-white);
+        }
+    }
+}
+
 .carrusel-equipo {
 
     .slick-slide > .wp-block-group {
