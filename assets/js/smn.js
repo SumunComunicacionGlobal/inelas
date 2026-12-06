@@ -39,42 +39,54 @@
                 }]
             });
         });
-        $('.wp-block-group.is-style-carousel-mobile').not('.slick-initialized').each(function () {
-            var $carousel = $(this);
-            var slideCount = $carousel.children().length;
+        var $mobileCarousels = $('.wp-block-group.is-style-carousel-mobile');
+        var mobileQuery = window.matchMedia('(max-width: 781px)');
 
-            if (!slideCount) {
-                return;
-            }
+        // Slick only below 782px; restore the original layout on wider screens.
+        function toggleMobileCarousels() {
+            $mobileCarousels.each(function () {
+                var $carousel = $(this);
+                var slideCount = $carousel.children().length;
 
-            $carousel.slick({
-                slidesToShow: Math.min(1.2, slideCount),
-                slidesToScroll: 1,
-                rows: 0,
-                infinite: false,
-                autoplay: false,
-                dots: false,
-                speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
-                prevArrow: $('<button>', {
-                    type: 'button',
-                    class: 'slick-prev',
-                    'aria-label': smnCarouselLabels.previous,
-                    text: smnCarouselLabels.previous
-                }).prop('outerHTML'),
-                nextArrow: $('<button>', {
-                    type: 'button',
-                    class: 'slick-next',
-                    'aria-label': smnCarouselLabels.next,
-                    text: smnCarouselLabels.next
-                }).prop('outerHTML'),
-                responsive: [{
-                    breakpoint: 782,
-                    settings: {
-                        slidesToShow: Math.min(1.2, slideCount)
+                if (!mobileQuery.matches) {
+                    if ($carousel.hasClass('slick-initialized')) {
+                        $carousel.slick('unslick');
                     }
-                }]
+                    return;
+                }
+
+                if (!slideCount || $carousel.hasClass('slick-initialized')) {
+                    return;
+                }
+
+                $carousel.slick({
+                    slidesToShow: Math.min(1.2, slideCount),
+                    slidesToScroll: 1,
+                    rows: 0,
+                    infinite: false,
+                    autoplay: false,
+                    dots: false,
+                    speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
+                    prevArrow: $('<button>', {
+                        type: 'button',
+                        class: 'slick-prev',
+                        'aria-label': smnCarouselLabels.previous,
+                        text: smnCarouselLabels.previous
+                    }).prop('outerHTML'),
+                    nextArrow: $('<button>', {
+                        type: 'button',
+                        class: 'slick-next',
+                        'aria-label': smnCarouselLabels.next,
+                        text: smnCarouselLabels.next
+                    }).prop('outerHTML')
+                });
             });
-        });
+        }
+
+        if ($mobileCarousels.length) {
+            toggleMobileCarousels();
+            mobileQuery.addEventListener('change', toggleMobileCarousels);
+        }
     });
 })(jQuery);
 
