@@ -104,7 +104,7 @@ body {
             }
         }
 
-        @media ($above-mobile-xs) {
+        @media ($below-mobile-xs) {
             .wp-block-site-logo {
                 max-width: 110px;
             }
