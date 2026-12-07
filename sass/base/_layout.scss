@@ -52,10 +52,10 @@ body .is-layout-flow {
     padding: var(--wp--custom--layout--gap);
 }
 
-:root :where(.wp-block-cover) {
-    padding-left: var(--wp--style--root--padding-left);
-    padding-right: var(--wp--style--root--padding-right);
-}
+// :root :where(.wp-block-cover) {
+//     padding-left: var(--wp--style--root--padding-left);
+//     padding-right: var(--wp--style--root--padding-right);
+// }
 
 // Plantilla "producto": invierte foreground/background (el pie se mantiene).
 // La clase la añade assets/js/editor.js al lienzo del editor.
@@ -78,8 +78,8 @@ body .is-layout-flow {
 // }
 
 body {
-    --wp--style--root--padding-right: 1rem;
-    --wp--style--root--padding-left: 1rem;
+    // --wp--style--root--padding-right: 1rem;
+    // --wp--style--root--padding-left: 1rem;
 
 
     #masthead {
@@ -154,16 +154,16 @@ body {
     overflow: hidden;
 }
 
-@media ($above-tablet) {
-    body {
-        --wp--style--root--padding-right: 4rem;
-        --wp--style--root--padding-left: 4rem;
-    }  
+// @media ($above-tablet) {
+//     body {
+//         --wp--style--root--padding-right: 4rem;
+//         --wp--style--root--padding-left: 4rem;
+//     }  
 
     // .wp-block-columns {
     //     gap: var(--wp--custom--layout--gap-x-large);
     // }
-}
+// }
 
 #colophon {
 
