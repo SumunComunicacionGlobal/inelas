@@ -135,6 +135,17 @@ body {
         }
     }
 
+    &.home:not(.scrolled) #masthead {
+        > .wp-block-group.has-background {
+            background: linear-gradient(
+                to bottom,
+                var(--wp--preset--color--neutral-100) 0%,
+                var(--wp--preset--color--neutral-80) 30%,
+                transparent 100%
+            ) !important;
+        }
+    }
+
     &.scrolled #masthead {
         
     }
