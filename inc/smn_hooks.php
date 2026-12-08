@@ -121,7 +121,15 @@ add_filter( 'render_block_core/button', 'smn_render_technical_sheet_button' );
 
 // Template Part has no anchor support, so add the header id here.
 function smn_add_masthead_id( $block_content, $block ) {
-    if ( 'header' !== ( $block['attrs']['slug'] ?? '' ) ) {
+    $slug = $block['attrs']['slug'] ?? '';
+    $theme = $block['attrs']['theme'] ?? get_stylesheet();
+
+    if ( '' === $slug || get_stylesheet() !== $theme ) {
+        return $block_content;
+    }
+
+    $template_part = get_block_template( $theme . '//' . $slug, 'wp_template_part' );
+    if ( ! $template_part || WP_TEMPLATE_PART_AREA_HEADER !== $template_part->area ) {
         return $block_content;
     }
 
