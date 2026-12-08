@@ -227,5 +227,6 @@
     .menu-movil-apilado {
         flex-direction: column;
         gap: var(--wp--custom--layout--gap-small);
+        align-items: flex-start;
     }
 }
