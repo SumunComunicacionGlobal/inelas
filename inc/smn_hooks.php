@@ -149,21 +149,42 @@ add_filter( 'render_block', function ( $block_content, $block ) {
     }
 
     return preg_replace_callback(
-        '/<th\b[^>]*>.*?<\/th\s*>/is',
+        '/(<(th|td)\b[^>]*>)(.*?)(<\/\2\s*>)/is',
         function ( $matches ) {
-            if ( false === stripos( wp_strip_all_tags( $matches[0] ), 'INAPRENE' ) ) {
-                return $matches[0];
+            $opening_tag = $matches[1];
+            $content = $matches[3];
+            $text = trim( preg_replace( '/[\s\x{00a0}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+
+            if ( 'th' === strtolower( $matches[2] ) && false !== stripos( $text, 'INAPRENE' ) ) {
+                $processor = new WP_HTML_Tag_Processor( $opening_tag );
+                if ( $processor->next_tag( 'TH' ) ) {
+                    $processor->add_class( 'has-inaprene-highlight' );
+                    $opening_tag = $processor->get_updated_html();
+                }
             }
 
-            $processor = new WP_HTML_Tag_Processor( $matches[0] );
-
-            if ( ! $processor->next_tag( 'TH' ) ) {
-                return $matches[0];
+            $levels = array( '✗' => 0, '◐' => 1, '✓' => 2, '✓✓' => 3 );
+            $level = $levels[ $text ] ?? null;
+            if ( null === $level && preg_match( '/^nivel ([0-3])$/i', $text, $level_match ) ) {
+                $level = (int) $level_match[1];
             }
 
-            $processor->add_class( 'has-inaprene-highlight' );
+            if ( null !== $level ) {
+                $label = sprintf(
+                    /* translators: %d: level from 0 to 3. */
+                    __( 'Nivel %d de 3', 'inelas' ),
+                    $level
+                );
+                $content = '<span class="indicadores-nivel" role="img" aria-label="' . esc_attr( $label ) . '">';
+                for ( $i = 0; $i < 3; $i++ ) {
+                    $content .= $i < $level
+                        ? '<span class="indicador-nivel indicador-nivel-activo"></span>'
+                        : '<span class="indicador-nivel"></span>';
+                }
+                $content .= '</span>';
+            }
 
-            return $processor->get_updated_html();
+            return $opening_tag . $content . $matches[4];
         },
         $block_content
     );

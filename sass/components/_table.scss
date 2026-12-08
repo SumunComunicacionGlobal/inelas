@@ -62,4 +62,22 @@
             font-weight: 700;
         }
     }
+
+}
+
+.indicadores-nivel {
+    display: inline-flex;
+    gap: .25rem;
+    vertical-align: middle;
+}
+
+.indicador-nivel {
+    width: .75rem;
+    height: .75rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.indicador-nivel-activo {
+    background-color: currentColor;
 }
