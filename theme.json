@@ -587,8 +587,8 @@
 			"blockGap": "var(--wp--custom--layout--gap)",
 			"padding": {
 				"bottom": "0rem",
-				"left": "0rem",
-				"right": "0rem",
+				"left": "clamp(1rem, 5vw, 4rem)",
+				"right": "clamp(1rem, 5vw, 4rem)",
 				"top": "0rem"
 			}
 		},
