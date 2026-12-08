@@ -74,10 +74,11 @@
 .indicador-nivel {
     width: .75rem;
     height: .75rem;
-    border: 1px solid currentColor;
+    background-color: currentColor;
     border-radius: 50%;
+    opacity: 0.3;
 }
 
 .indicador-nivel-activo {
-    background-color: currentColor;
+    opacity: 1;
 }
