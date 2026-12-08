@@ -128,7 +128,7 @@ body {
         }
     }
 
-    #masthead + main > * > *:first-child {
+    #masthead + main > *:first-child > *:first-child {
         padding-top: 200px;
     }
 
