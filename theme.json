@@ -473,8 +473,8 @@
 					"padding": {
 						"top": "var(--wp--custom--layout--gap)",
 						"bottom": "var(--wp--custom--layout--gap)",
-						"left": "var(--wp--custom--layout--gap)",
-						"right": "var(--wp--custom--layout--gap)"
+						"left": "var(--wp--style--root--padding-left)",
+						"right": "var(--wp--style--root--padding-right)"
 					}
 				}
 			}

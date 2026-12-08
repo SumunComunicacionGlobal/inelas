@@ -112,6 +112,18 @@ body {
 
     }
 
+    &.admin-bar #masthead {
+        top: 32px;
+
+        @media (max-width: 782px) {
+            top: 46px;
+        }
+
+        @media (max-width: 600px) {
+            top: 0;
+        }
+    }
+
     #masthead + main > * > *:first-child {
         padding-top: 200px;
     }
