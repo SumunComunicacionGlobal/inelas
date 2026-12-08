@@ -1,4 +1,14 @@
 .wp-block-table {
+    min-width: 0;
+    overflow-x: auto;
+
+    &.alignleft,
+    &.aligncenter,
+    &.alignright {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+    }
 
     &:not(.has-background-color) {
 
@@ -13,6 +23,7 @@
         }
     }
     table {
+        min-width: 600px;
         border-collapse: separate;
         border-spacing: 0;
         border-radius: var(--wp--preset--border-radius--1);
