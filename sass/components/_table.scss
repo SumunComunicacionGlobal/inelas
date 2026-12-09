@@ -21,6 +21,10 @@
             background-color: var(--wp--preset--color--primary);
             color: var(--wp--preset--color--neutral-white);
         }
+
+        a {
+            color: var(--wp--preset--color--secondary);
+        }
     }
     table {
         min-width: 800px;

@@ -1,5 +1,13 @@
 (function ($) {
     $(function () {
+        document.querySelectorAll('a[href]').forEach(function (link) {
+            if (/\.pdf$/i.test(link.pathname)) {
+                link.target = '_blank';
+                link.relList.remove('opener');
+                link.relList.add('noopener');
+            }
+        });
+
         $('.wp-block-group.is-style-carousel, .wp-block-post-template').filter(function () {
             return $(this).hasClass('is-style-carousel') ||
                 $(this).closest('.wp-block-query').hasClass('is-style-carousel');
