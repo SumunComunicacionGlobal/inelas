@@ -613,6 +613,21 @@
 			"area": "general",
 			"name": "related-posts",
 			"title": "Related Posts"
+		},
+		{
+			"area": "general",
+			"name": "hero",
+			"title": "Hero"
+		},
+		{
+			"area": "general",
+			"name": "hero-simple",
+			"title": "Hero Simple"
+		},
+		{
+			"area": "general",
+			"name": "hero-archive",
+			"title": "Hero Archive"
 		}
 	]
 }

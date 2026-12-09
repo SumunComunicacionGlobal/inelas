@@ -136,11 +136,22 @@ body {
         }
     }
 
-    &:not(.scrolled) #masthead {
+    &:not(.scrolled) {
+
+        &:not(.error404),
+        &:not(.search),
+        &:not(.archive.author) {
         
-        > .wp-block-group.has-background {
-            background-color: transparent !important;
+            #masthead {
+            
+                > .wp-block-group.has-background {
+                    background-color: transparent !important;
+                }
+
+            }
+
         }
+
     }
 
     &.home:not(.scrolled) #masthead {
