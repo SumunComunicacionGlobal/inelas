@@ -6,6 +6,10 @@
 		border: 0;
 		padding: 7px var(--wp--preset--spacing--10);
 	}
+
+	.wp-block-search__button {
+		border-radius: var(--wp--preset--border-radius--05);
+	}
 }
 
 :where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) {

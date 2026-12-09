@@ -61,7 +61,7 @@ button[type="submit"], input[type="submit"] {
 		cursor: not-allowed;
 	}
 
-	&:after {
+	&:not(.wp-block-search__button):after {
 		content: '';
 		display: inline-block;
 		width: 24px;

@@ -128,8 +128,12 @@ body {
         }
     }
 
-    #masthead + main > *:first-child > *:first-child {
-        padding-top: 200px;
+    #masthead + main {
+        
+        > *:first-child > *:first-child,
+        > .wp-block-post-title:first-child {
+            padding-top: 200px;
+        }
     }
 
     &:not(.scrolled) #masthead {
