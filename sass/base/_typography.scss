@@ -50,6 +50,12 @@ p.is-style-badge,
     border-radius: 1000px;
     padding: .25em var(--wp--preset--spacing--10);
     width: fit-content;
+
+    &.wp-block-post-terms {
+        padding: var(--wp--preset--spacing--5) var(--wp--preset--spacing--10);
+        background-color: var(--wp--preset--color--secondary);
+        border: 0;
+    }
 }
 
 label {

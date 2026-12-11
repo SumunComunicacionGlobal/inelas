@@ -111,6 +111,10 @@ body {
         @media ($below-mobile-xs) {
             .wp-block-site-logo {
                 max-width: 110px;
+
+                + p {
+                    font-size: 9px !important;
+                }
             }
         }
 
