@@ -107,6 +107,10 @@ wp.domReady( () => {
 		{
 			name: 'pipe-shaped',
 			label: 'Pipe shaped',
+		},
+		{
+			name: 'pipe-shaped-right',
+			label: 'Pipe shaped right',
 		}
 	] );
 

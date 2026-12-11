@@ -42,7 +42,8 @@
         }
     }
 
-    &.is-style-pipe-shaped {
+    &.is-style-pipe-shaped,
+    &.is-style-pipe-shaped-right {
         --pipe-top: 14.25%;
         --pipe-width: 42.4%;
         --pipe-thickness: min(360px, 24vw);
@@ -74,6 +75,26 @@
                 vline to calc(var(--pipe-thickness) + var(--pipe-inner-radius)),
                 arc to calc(100% - var(--pipe-thickness) - var(--pipe-inner-radius)) var(--pipe-thickness) of var(--pipe-inner-radius) ccw,
                 hline to 0,
+                close
+            );
+        }
+    }
+
+    &.is-style-pipe-shaped-right {
+        .wp-block-cover__image-background,
+        .wp-block-cover__background {
+            left: auto;
+            right: 0;
+            clip-path: inset(0 round var(--pipe-thickness) 0 0 0);
+            clip-path: shape(
+                from 100% 0,
+                hline to var(--pipe-thickness),
+                arc to 0 var(--pipe-thickness) of var(--pipe-thickness) ccw,
+                vline to 100%,
+                hline to var(--pipe-thickness),
+                vline to calc(var(--pipe-thickness) + var(--pipe-inner-radius)),
+                arc to calc(var(--pipe-thickness) + var(--pipe-inner-radius)) var(--pipe-thickness) of var(--pipe-inner-radius) cw,
+                hline to 100%,
                 close
             );
         }
