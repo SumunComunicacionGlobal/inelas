@@ -44,7 +44,8 @@ p,
     }
 }
 p.is-style-badge,
-.wp-block-group.is-style-badge p {
+.wp-block-group.is-style-badge,
+.wp-block-post-terms.is-style-badge {
     border: 1px solid;
     border-radius: 1000px;
     padding: .25em var(--wp--preset--spacing--10);
