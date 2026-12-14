@@ -96,7 +96,7 @@
     > .slick-list {
         max-width: none;
         // Keep corner decorations inside the clipping area.
-        padding: 4rem 0 0 .75rem;
+        padding: .75rem 0 0 .75rem;
         margin: -.75rem calc(-1 * var(--carousel-overhang)) 0 -.75rem !important;
     }
 
@@ -176,15 +176,13 @@
         --carousel-overhang: .2rem;
     }
 
-    @media ($above-mobile) {
-        margin-top: -4rem;
-    }
 }
 
 // Carrusel a sangre
 .group-carousel.alignfull {
     overflow: hidden;
-    padding: 0;
+    padding-top: 4rem;
+    margin-top: -4rem;
 
     .slick-list,
     .wp-block-post-template.slick-initialized {
