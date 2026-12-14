@@ -1,5 +1,9 @@
 @use '../abstracts/mixins' as *;
 
+.wp-block-post-template.is-layout-grid {
+    gap: var(--wp--preset--spacing--10);
+}
+
 .wp-block-query {
     .wp-block-post {
         a {
