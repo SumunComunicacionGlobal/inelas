@@ -182,8 +182,9 @@
 }
 
 // Carrusel a sangre
-.group-carousel {
+.group-carousel.alignfull {
     overflow: hidden;
+    padding: 0;
 
     .slick-list,
     .wp-block-post-template.slick-initialized {
