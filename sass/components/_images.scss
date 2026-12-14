@@ -6,6 +6,14 @@ img,
     color: var(--wp--preset--color--primary-30);
 }
 
+.wp-block-group.has-background-background-color .is-style-square-top-left .wp-block-group.has-neutral-100-background-color {
+    background-color: var(--wp--preset--color--background) !important;
+}
+
+.wp-block-group.has-neutral-white-background-color .is-style-square-top-left .wp-block-group.has-neutral-100-background-color {
+    background-color: var(--wp--preset--color--neutral-white) !important;
+}
+
 .wp-block-post-featured-image video {
     display: block;
     width: 100%;
