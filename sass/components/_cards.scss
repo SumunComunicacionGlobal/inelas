@@ -21,6 +21,17 @@
     background-color: var(--wp--preset--color--primary-10);
 }
 
+.is-style-card-white {
+
+    .is-layout-grid & {
+        min-height: 100%;
+    }
+
+    padding: var(--wp--preset--spacing--20);
+    border-radius: var(--wp--preset--border-radius--1);
+    background-color: var(--wp--preset--color--neutral-white);
+}
+
 .card-arrow {
 
     .card-arrow--content-icon {

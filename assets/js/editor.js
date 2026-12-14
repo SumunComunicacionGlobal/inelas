@@ -173,6 +173,10 @@ wp.domReady( () => {
 			label: 'Card suave',
 		},
 		{
+			name: 'card-white',
+			label: 'Card blanca',
+		},
+		{
 			name: 'ventajas',
 			label: 'Ventajas cuadrícula',
 		}
