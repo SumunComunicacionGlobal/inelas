@@ -181,6 +181,16 @@
     }
 }
 
+// Carrusel a sangre
+.group-carousel {
+    overflow: hidden;
+
+    .slick-list,
+    .wp-block-post-template.slick-initialized {
+        overflow: visible;
+    }
+}
+
 @media ($below-tablet) {
     .is-style-carousel-mobile {
 
