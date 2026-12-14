@@ -181,7 +181,8 @@
 // Carrusel a sangre
 .group-carousel.alignfull {
     overflow: hidden;
-    padding: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
     
     @media ($above-mobile) {
         padding-top: 4rem !important;
