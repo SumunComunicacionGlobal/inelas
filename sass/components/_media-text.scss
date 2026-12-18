@@ -5,6 +5,11 @@
     .wp-block-media-text__content {
         padding: var(--wp--custom--layout--gap) 20%;
     }
+
+    .wp-block-media-text__media {
+        border-radius: var(--wp--preset--border-radius--1);
+        overflow: hidden;
+    }
     
     &.has-media-on-the-right {
 
