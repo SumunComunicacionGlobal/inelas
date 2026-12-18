@@ -21,8 +21,9 @@ function smn_enqueue_block_carousel_assets( $block_content, $block ) {
 
 	$is_carousel        = in_array( 'is-style-carousel', $classes, true );
 	$is_mobile_carousel = 'core/group' === $block['blockName'] && in_array( 'is-style-carousel-mobile', $classes, true );
+	$is_slider          = 'core/post-template' === $block['blockName'] && in_array( 'is-style-slider', $classes, true );
 
-	if ( ! is_admin() && ( $is_carousel || $is_mobile_carousel ) ) {
+	if ( ! is_admin() && ( $is_carousel || $is_mobile_carousel || $is_slider ) ) {
 		wp_enqueue_style( 'slick-css' );
 		wp_enqueue_script( 'slick-js' );
 	}

@@ -8,6 +8,26 @@
             }
         });
 
+        $('.wp-block-post-template.is-style-slider').not('.slick-initialized').each(function () {
+            var $slider = $(this);
+            var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!$slider.children().length) {
+                return;
+            }
+
+            $slider.slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                rows: 0,
+                infinite: true,
+                autoplay: !reducedMotion,
+                arrows: false,
+                dots: false,
+                speed: reducedMotion ? 0 : 300
+            });
+        });
+
         $('.wp-block-group.is-style-carousel, .wp-block-post-template').filter(function () {
             return $(this).hasClass('is-style-carousel') ||
                 $(this).closest('.wp-block-query').hasClass('is-style-carousel');

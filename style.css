@@ -1302,6 +1302,17 @@ img.img-white {
   margin: 0 1rem;
 }
 
+.wp-block-post-template.is-style-slider.slick-initialized {
+  display: block;
+  min-width: 0;
+}
+.wp-block-post-template.is-style-slider.slick-initialized > .slick-list {
+  margin: 0;
+}
+.wp-block-post-template.is-style-slider.slick-initialized > .slick-list > .slick-track > .slick-slide {
+  margin: 0;
+}
+
 .wp-block-group.is-style-carousel.slick-initialized,
 .wp-block-group.is-style-carousel-mobile.slick-initialized,
 .wp-block-post-template.is-style-carousel.slick-initialized {

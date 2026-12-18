@@ -132,6 +132,9 @@ wp.domReady( () => {
 		{
 			name: 'carousel',
 			label: 'Carrusel',
+		},{
+			name: 'slider',
+			label: 'Slider',
 		},
 	] );
 
