@@ -52,9 +52,13 @@ p.is-style-badge,
     width: fit-content;
 
     &.wp-block-post-terms {
-        padding: var(--wp--preset--spacing--5) var(--wp--preset--spacing--10);
+        padding: var(--wp--preset--spacing--05) var(--wp--preset--spacing--10);
         background-color: var(--wp--preset--color--secondary);
         border: 0;
+
+        &:before {
+            background-color: var(--wp--preset--color--primary);
+        }
     }
 }
 
