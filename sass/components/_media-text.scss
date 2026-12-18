@@ -3,7 +3,7 @@
 .wp-block-media-text {
 
     .wp-block-media-text__content {
-        padding: 20%;
+        padding: var(--wp--custom--layout--gap) 20%;
     }
     
     &.has-media-on-the-right {

@@ -64,3 +64,6 @@ require get_template_directory() . '/inc/template-functions.php';
 
 // Icons gallery
 require get_template_directory() . '/inc/smn_icons.php';
+
+// Productos relacionados (ACF related_products en Query Loop)
+require get_template_directory() . '/inc/smn_related-products.php';
