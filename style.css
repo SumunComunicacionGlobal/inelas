@@ -610,9 +610,6 @@ body #masthead + main > .wp-block-post-title:first-child {
 body:not(.scrolled):not(.error404) #masthead > .wp-block-group.has-background, body:not(.scrolled):not(.search) #masthead > .wp-block-group.has-background, body:not(.scrolled):not(.archive.author) #masthead > .wp-block-group.has-background {
   background-color: transparent !important;
 }
-body.home:not(.scrolled) #masthead > .wp-block-group.has-background {
-  background: linear-gradient(to bottom, var(--wp--preset--color--neutral-100) 0%, var(--wp--preset--color--neutral-80) 30%, transparent 100%) !important;
-}
 body.home #masthead, body.page-template-producto #masthead {
   color: var(--wp--preset--color--foreground);
 }
